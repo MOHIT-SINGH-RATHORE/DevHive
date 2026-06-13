@@ -1,0 +1,25 @@
+# .gitignore
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+dist/
+build/
+
+# Environment — NEVER commit real keys
+.env
+
+# Docker volumes
+sandbox_workspace/
+
+# IDE
+.vscode/
+.idea/
+*.DS_Store
+
+# Logs and outputs
+*.log
+outputs/
+langfuse_cache/

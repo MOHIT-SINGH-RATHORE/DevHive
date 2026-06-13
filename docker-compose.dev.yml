@@ -1,0 +1,24 @@
+version: "3.9"
+
+services:
+  app:
+    build: .
+    env_file: .env
+    volumes:
+      - .:/app                          # hot reload: your code changes reflect instantly
+      - ./sandbox_workspace:/app/sandbox_workspace
+    command: python main.py
+    environment:
+      - ENVIRONMENT=development
+    depends_on:
+      - ollama
+
+  ollama:
+    image: ollama/ollama:latest
+    volumes:
+      - ollama_data:/root/.ollama
+    ports:
+      - "11434:11434"
+
+volumes:
+  ollama_data:
